@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Lassavirus</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Rayan">
+  <meta name="description" content="Een interactieve uitleg over het lassavirus. Website is gemaakt door Rayan.">
+  <style>
+    body, html {
+      background: linear-gradient(135deg, #dfd, #dff);
+      color: #222;
+      font-family: Arial, sans-serif;
+      background-repeat: no-repeat;
+      background-size: 100vw 100vh;
+      background-attachment: fixed;
+    }
+
+    #names {
+      text-align: center;
+      color: #5f5f3f;
+      font-size: 12px;
+    }
+
+    #text {
+      margin: 2em;
+    }
+
+    #info {
+      color: #7f7f7f;
+      font-size: 12px;
+    }
+
+    #halfbr {
+      height: 8px;
+    }
+
+    #measures input[type="checkbox"],
+    #quiz input[type="checkbox"] {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background-color: #9fffff;
+      border: 1px solid #005f5f;
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+      vertical-align: middle;
+      display: inline-block;
+      overflow: hidden;
+      transition: border-color .5s cubic-bezier(.25, .46, .75, .54);
+    }
+
+    #measures input[type="checkbox"]::before,
+    #quiz input[type="checkbox"]::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50%;
+      height: 50%;
+      background-color: #005f5f;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      transition: width .5s cubic-bezier(.25, .46, .75, .54), height .5s cubic-bezier(.25, .46, .75, .54);
+    }
+
+    #measures input[type="checkbox"]::after,
+    #quiz input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0%;
+      height: 0%;
+      background-color: #9fffff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      transition: width .5s cubic-bezier(.25, .46, .75, .54), height .5s cubic-bezier(.25, .46, .75, .54);
+    }
+
+    #measures input[type="checkbox"]:checked,
+    #quiz input[type="checkbox"]:checked {
+      border: 1px solid #7fffff;
+    }
+
+    #measures input[type="checkbox"]:checked::before,
+    #quiz input[type="checkbox"]:checked::before {
+      width: 100%;
+      height: 100%;
+    }
+
+    #measures input[type="checkbox"]:checked::after,
+    #quiz input[type="checkbox"]:checked::after {
+      width: 50%;
+      height: 50%;
+    }
+
+    #measures label {
+      margin-left: 8px;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    img {
+      border: 1px solid #005f5f;
+    }
+
+    button {
+      margin-top: 8px;
+      padding: 8px 16px;
+      background-color: #9fffff;
+      border: 1px solid #005f5f;
+      color: #005f5f;
+      height: 3em;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background-color .5s cubic-bezier(.25, .46, .75, .54), border-color .5s cubic-bezier(.25, .46, .75, .54), opacity .5s cubic-bezier(.25, .46, .75, .54);
+    }
+
+    #quiz button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #quiz input[type="checkbox"]:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center;">Lassavirus</h1>
+  <p id="names">Door Rayan Bouzarni, Chris Cretier, Hansje van Bruchem en Vaj&#xe8;n de Haan</p>
+  <div id="text">
+    <h2>Wat is het lassavirus?</h2>
+    <ul>
+      Het <b>lassavirus</b> is een virus dat voorkomt in <b>West-Afrika</b>, met name in landen als Nigeria, Sierra Leone, Liberia en Guinee. Het virus wordt voornamelijk overgedragen via contact met urine of uitwerpselen van besmette knaagdieren, zoals de <b>veeltepelmuis</b>. Mensen kunnen ook besmet raken door direct contact met <b>bloed</b>, <b>weefsels</b> of andere <b>lichaamsvloeistoffen</b> van een geïnfecteerde persoon, vooral in de zorg zonder <b>strenge beschermingsmaatregelen</b> bij het behandelen van pati\xebnten.
+    </ul><br>
+    <h2>Symptomen</h2>
+    <ul>
+      <li>Hoofdpijn</li>
+      <li>Voortdurende koorts</li>
+      <li>Spierpijn</li>
+      <li>Buikpijn</li>
+      <li>Misselijkheid</li>
+      <li>Hoesten</li>
+      <li>Bloedingen</li>
+      <li>Diarree</li>
+      <li>Overgevoeligheid voor licht en geluid</li>
+      <li>Orgaanschade</li>
+    </ul><br>
+    <h2>Hoe kan je het voorkomen?</h2>
+    <p>
+      Er zijn verschillende maatregelen die je kunt nemen om het risico op een lassavirusinfectie te verminderen. Hier zijn enkele belangrijke preventieve stappen:
+    </p>
+    <ul id="measures">
+        <label><input type="checkbox"> Ratten bestrijden</label><br>
+        <ul id="info">Plagen tegen gaan en muizenvallen neerzetten.</ul>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Goede hygi&#xeb;ne praktijken</label><br>
+        <ul id="info">Regelmatig handen wassen, vooral na contact met knaagdieren of hun uitwerpselen.</ul>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> mRNA Vacinaties</label><br>
+        <ul id="info">Vaccinaties kunnen helpen bij het voorkomen van infecties door het lassavirus. Houd er rekening mee dat deze vaccinatie nog experimenteel is en in ontwikkeling.</ul>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Voedselveiligheid</label>
+        <ul id="info">Zorg ervoor dat voedsel goed gekookt is en vermijd het eten van voedsel dat mogelijk in contact is geweest met knaagdieren.</ul>
+        <div id="halfbr"></div>
+    </ul>
+    <h2>Jouw situatie</h2>
+    <p id="feedback">Check de maatregelen aan om feedback te ontvangen.</p>
+    <h2>Lassaquiz</h2>
+    <ul id="quiz">
+      Hoe kan lassavirus zich verspreiden?<div id="halfbr"></div>
+      <ul>
+        <label><input type="checkbox"> Door wonden</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Door alle knaagdieren</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Door de lucht</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Door zweet</label>
+        <br>
+        <button>Controleer</button>
+      </ul><br>
+      Wat is lassavirus <b>niet</b>?<div id="halfbr"></div>
+      <ul>
+        <label><input type="checkbox"> Een bacterie</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Een <a href="https://www.google.com/search?q=girus">girus</a></label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> RNA</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Een SOA</label>
+        <br>
+        <button>Controleer</button>
+      </ul>
+      <br>
+      Wat zijn symptomen van het lassavirus?<div id="halfbr"></div>
+      <ul>
+        <label><input type="checkbox"> Koorts</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Hoofdpijn</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Haargroei versnelling</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Bloedingen</label>
+        <br>
+        <button>Controleer</button>
+      </ul><br>
+      Hoe kan je handig het risico op besmetting verminderen?<div id="halfbr"></div>
+      <ul>
+        <label><input type="checkbox"> Goede hygiëne</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Rauw eten</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Ratten bestrijden</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> <a href="https://www.google.com/search?q=ijsazijn">Ijsazijn</a> (extreem sterk azijn)</a></label>
+        <br>
+        <button>Controleer</button>
+      </ul><br>
+      Waar komt het lassavirus voornamelijk voor?<div id="halfbr"></div>
+      <ul>
+        <label><input type="checkbox"> West-Afrika</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Noordpool</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Europa</label>
+        <div id="halfbr"></div>
+        <label><input type="checkbox"> Antarctica</label>
+        <br>
+        <button>Controleer</button>
+      </ul><br>
+      <b id="gradeText">Beantwoord alle vragen om je cijfer te krijgen</b>
+    </ul>
+  </div>
+  <img style="position: absolute; top: 20em; left: 50em" src="
+    data:image/webp;base64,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
+  ">
+  <script>
+    const feedback = document.getElementById('feedback'),
+    checkboxes = [...document.querySelectorAll('#measures input[type="checkbox"]')],
+
+    messages = {
+      1111: 'Je hebt alle maatregelen aangevinkt. Je bent veilig en de kans op infectie is minimaal. Goed bezig!',
+      1110: 'Consumptie is een van de meest voorkomende manieren waarop het lassavirus jouw lichaam binnen komt. Zorg ervoor dat je voedsel goed gekookt is en vermijd het eten van voedsel dat mogelijk in contact is geweest met knaagdieren.',
+      1101: 'Ondanks dat mRNA-vaccinaties nog in ontwikkeling zijn, kunnen ze een belangrijke rol spelen bij het voorkomen van infecties door het lassavirus. Bij COVID-19 hebben we gezien dat mRNA-vaccins effectief kunnen zijn bij het voorkomen van ernstige ziekte. Hoewel er nog meer onderzoek nodig is, kunnen deze vaccins een waardevolle aanvulling zijn op andere preventieve maatregelen.',
+      1100: 'Als je geen mRNA-vaccinatie hebt genomen is mogelijk besmet eten nog een groter probleem. Bij een vaccinatie leert je lichaam hoe het het lassavirus tegen kan gaan, maar door deze vaccinatie niet te nemen is per ongeluk besmet eten consumeren nog een groter probleem. Wees voorzichtig met het eten wat je uitkiest en weet dat er grote risico\'s aan kunnen liggen.',
+      1011: 'Hoewel goede hygi\xebnepraktijken belangrijk zijn, kunnen ze alleen niet voldoende bescherming bieden tegen het lassavirus. Het is essentieel om ook andere preventieve maatregelen te nemen, zoals het bestrijden van knaagdieren en het overwegen van vaccinaties, om een effectieve bescherming tegen infectie te garanderen. Ook al is hygi\xebne belangrijk, als je de risico\'s van het tegenkomen van het lassavirus goed bestrijdt is het risico op een infectie alsnog klein, maar hygi\xebne is altijd aangeraden.',
+      1010: 'Geen goede hygi\xebne maakt de kans op dat je eten besmet raakt nog hoger. Ook al zou een vaccinatie helpen, het is nog steeds experimenteel en zou niet altijd even goed werken, omdat muizen van onhygi\xebnische plekken houden. Je loopt risico en je zou het lassavirus kunnen krijgen.',
+      1001: 'Lassavirus kan door meer dan alleen voedsel naar binnen komen, en omdat muizen houden van onhygi\xebnische plekken, is het belangrijk om ook goede hygi\xebnepraktijken te volgen. Hoewel mRNA-vaccinaties een belangrijke rol kunnen spelen bij het voorkomen van infecties, kunnen ze alleen niet voldoende bescherming bieden tegen het lassavirus. Het is essentieel om ook andere preventieve maatregelen te nemen, zoals het bestrijden van knaagdieren en het overwegen van vaccinaties, om een effectieve bescherming tegen infectie te garanderen.',
+      1000: 'Ratten zie je niet altijd even snel en ze kunnen snel eten en andere dingen besmetten. Je loopt levensbedreigend hoog risico om besmet te raken met het lassavirus. Het is belangrijk om goede hygi\xebnepraktijken te volgen en ook andere preventieve maatregelen te nemen, zoals mRNA-vaccinaties, om een effectieve bescherming tegen infectie te garanderen.',
+      '0111': 'Hoewel je goede hygi\xebnepraktijken volgt en vaccinaties neemt, is rattenbestrijding een essenti\xeble preventieve maatregel. Zonder rattenbestrijding is het risico op contact met besmette knaagdieren veel hoger. Het is belangrijk om alle vier maatregelen te nemen voor optimale bescherming tegen het lassavirus.',
+      '0110': 'Goede hygi\xebne en vaccinaties zijn belangrijk, maar zonder rattenbestrijding en voedselveiligheid ben je nog steeds kwetsbaar. Ratten kunnen voedsel besmetten en ziekten overbrengen. Neem ook voedselveiligheid serieus en bestrijd ratten effectief om jezelf volledig te beschermen.',
+      '0101': 'Hoewel hygi\xebne en voedselveiligheid belangrijk zijn, missen je twee kritieke beschermingslagen: rattenbestrijding en mRNA-vaccinaties. Zonder deze maatregelen ben je nog steeds aanzienlijk risico blootgesteld aan het lassavirus. Voeg rattenbestrijding en vaccinaties toe aan je preventieplan voor betere bescherming.',
+      '0100': 'Met alleen goede hygi\xebne ben je onvoldoende beschermd tegen het lassavirus. Je mist rattenbestrijding, vaccinaties en voedselveiligheid. Dit zijn kritieke maatregelen die je risico op infectie aanzienlijk kunnen verminderen. Zorg dat je alle vier preventieve stappen neemt.',
+      '0011': 'Vaccinaties en voedselveiligheid zijn goed, maar zonder goede hygi\xebnepraktijken en rattenbestrijding ben je nog steeds risico\'s blootgesteld. Hygi\xebne is cruciaal om verspreiding van het virus te voorkomen, en rattenbestrijding vermindert contact met besmette dieren. Voeg deze beide maatregelen toe aan je beschermingsplan.',
+      '0010': 'Je hebt alleen mRNA-vaccinatie ingesteld, maar zonder goede hygi\xebne, rattenbestrijding en voedselveiligheid ben je zeer kwetsbaar voor het lassavirus. Deze maatregelen zijn allemaal essentieel en werken samen om je te beschermen. Neem alle preventieve stappen serieus.',
+      '0001': 'Je hebt alleen voedselveiligheid ingesteld, maar drie kritieke preventieve maatregelen missen: goede hygi\xebne, rattenbestrijding en mRNA-vaccinaties. Dit stelt je bloot aan aanzienlijk risico op infectie met het lassavirus. Het is essentieel om alle vier maatregelen samen te nemen voor optimale bescherming.',
+      '0000': 'Vink de maatregelen aan om feedback te ontvangen.'
+    },
+
+    parseColor = (rgbString) => {
+      const match = rgbString.match(/\d+/g);
+      return {
+        r: parseInt(match[0]),
+        g: parseInt(match[1]),
+        b: parseInt(match[2])
+      }
+    },
+
+    colorCache = {};
+
+    checkboxes.forEach((cb, index) => {
+      const label = cb.parentElement,
+      infoDiv = label.nextElementSibling.nextElementSibling,
+
+      labelColorStr = getComputedStyle(label).color,
+      infoColorStr = getComputedStyle(infoDiv).color,
+
+      labelRgb = parseColor(labelColorStr),
+      infoRgb = parseColor(infoColorStr),
+
+      bgAvg = { r: 230, g: 255, b: 255 },
+      fadedLabelColor = `rgb(${Math.round((labelRgb.r + bgAvg.r) / 2)}, ${Math.round((labelRgb.g + bgAvg.g) / 2)}, ${Math.round((labelRgb.b + bgAvg.b) / 2)})`,
+      fadedInfoColor = `rgb(${Math.round((infoRgb.r + bgAvg.r) / 2)}, ${Math.round((infoRgb.g + bgAvg.g) / 2)}, ${Math.round((infoRgb.b + bgAvg.b) / 2)})`;
+
+      colorCache[index] = {
+        label: labelColorStr,
+        info: infoColorStr,
+        fadedLabel: fadedLabelColor,
+        fadedInfo: fadedInfoColor
+      };
+
+      label.style.transition = 'color .5s cubic-bezier(.25, .46, .75, .54)';
+      infoDiv.style.transition = 'color .5s cubic-bezier(.25, .46, .75, .54)';
+
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          label.style.color = colorCache[index].label;
+          infoDiv.style.color = colorCache[index].info;
+        } else {
+          label.style.color = colorCache[index].fadedLabel;
+          infoDiv.style.color = colorCache[index].fadedInfo;
+        }
+        feedback.textContent = messages[checkboxes.map(cb => cb.checked ? '1' : '0').join('')] || messages['0000'];
+      });
+
+      if (!cb.checked) {
+        label.style.color = fadedLabelColor;
+        infoDiv.style.color = fadedInfoColor;
+      }
+    });
+
+    const quizContainer = document.getElementById('quiz'),
+    quizQuestions = quizContainer.querySelectorAll('ul'),
+    gradeText = document.getElementById('gradeText'),
+    quizAnswers = [
+      [!0, !1, !1, !0],
+      [!0, !0, !1, !0],
+      [!0, !0, !1, !1],
+      [!0, !1, !0, !1],
+      [!0, !1, !1, !1]
+    ];
+
+    const answeredQuestions = [];
+
+    quizQuestions.forEach((questionUl, questionIndex) => {
+      const button = questionUl.querySelector('button'),
+      questionCheckboxes = [...questionUl.querySelectorAll('input[type="checkbox"]')],
+      questionLabels = [...questionUl.querySelectorAll('label')],
+      correctAnswers = quizAnswers[questionIndex];
+
+      button.addEventListener('click', () => {
+        const userAnswers = questionCheckboxes.map(cb => cb.checked);
+        let rightAnswers = 0;
+
+        questionLabels.forEach((label, index) => {
+          const isCorrect = userAnswers[index] === correctAnswers[index];
+          if (isCorrect) {
+            label.style.color = '#00aa00';
+            rightAnswers++;
+          } else
+            label.style.color = '#ff0000';
+          label.style.transition = 'color .5s cubic-bezier(.25, .46, .75, .54)';
+        });
+
+        questionCheckboxes.forEach(cb => {
+          cb.disabled = !0;
+        });
+
+        button.style.opacity = '0.5';
+        button.disabled = !0;
+
+        answeredQuestions[questionIndex] = {
+          total: questionCheckboxes.length,
+          right: rightAnswers
+        };
+
+        const answeredCount = answeredQuestions.filter(q => q !== undefined).length;
+        if (answeredCount === quizQuestions.length) {
+          const totalRight = answeredQuestions.reduce((sum, q) => sum + q.right, 0),
+          totalQuestions = answeredQuestions.reduce((sum, q) => sum + q.total, 0);
+          grade = (totalRight / totalQuestions) * 9 + 1;
+          
+          gradeText.textContent = `Cijfer: ${grade.toFixed(1)}`;
+          
+          gradeText.style.color = grade == 10 ? '#00aa00'
+            : grade >= 9 ? '#008000' : grade >= 8.5 ? '#006400'
+            : grade >= 8 ? '#00aa00' : grade < 5.5 ? '#ff0000' : '#000000';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
